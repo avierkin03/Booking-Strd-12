@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking APP</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{% url 'main' %}">Головна</a></li>
+                <li><a href="#">Про нас</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'user_bookings' %}">Мої бронювання</a></li>
+                {% endif %}
+                <li>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'logout' %}">Вийти</a>
+                    {% else %}
+                        <a href="{% url 'login' %}">Увійти</a>
+                    {% endif %}
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+    <footer></footer>
+</body>
+</html>
