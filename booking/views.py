@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .models import Category, Room, Booking
+from django.contrib.auth.decorators import login_required
 
 # функція представлення головної сторінки зі списком кімнат
 def rooms_list(request):
@@ -37,6 +38,7 @@ def rooms_list(request):
 
 
 # функція представлення сторінки з детальним описом кімнати
+@login_required(login_url="/login/")
 def room_detail(request, room_id):
     if request.method == "GET":
         room = Room.objects.get(id = room_id)
